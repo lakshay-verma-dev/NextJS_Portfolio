@@ -84,7 +84,7 @@ export function Hero() {
           variants={itemVariants}
           className="mx-auto max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg"
         >
-          Software Developer with 1.5+ years of hands-on experience in React.js,
+          Software Developer with 2+ years of hands-on experience in React.js,
           Next.js, Node.js, TypeScript, and Shopify development. Building
           scalable production apps, REST APIs, and third-party integrations.
         </motion.p>
