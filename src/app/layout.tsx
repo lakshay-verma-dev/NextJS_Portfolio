@@ -1,26 +1,32 @@
-// src/app/layout.tsx
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import "./globals.css";
 
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-export const metadata = {
-  title: "Lakshay Verma - Software Developer",
+export const metadata: Metadata = {
+  title: "Lakshay Verma | Full Stack Developer & Shopify Specialist",
   description:
-    "Software Developer with 1.5+ years of experience in React.js, Next.js, Node.js, TypeScript, and Shopify. Building scalable web applications, REST APIs, and production-ready products.",
+    "Full Stack Developer specializing in React.js, Next.js, TypeScript, Node.js, and custom Shopify development. Building performant, modern digital experiences and scalable web applications.",
+  keywords: [
+    "Lakshay Verma",
+    "Full Stack Developer",
+    "React.js Developer",
+    "Next.js Developer",
+    "Shopify Developer",
+    "Liquid Templating",
+    "TypeScript",
+    "Frontend Engineer",
+  ],
+  authors: [{ name: "Lakshay Verma" }],
+  creator: "Lakshay Verma",
   icons: {
     icon: "/favicon.png",
+  },
+  openGraph: {
+    title: "Lakshay Verma | Full Stack Developer",
+    description:
+      "Full Stack Developer building digital experiences through thoughtful engineering. Specializing in React, Next.js & Shopify.",
+    type: "website",
+    locale: "en_US",
   },
 };
 
@@ -30,14 +36,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${outfit.variable} ${cormorant.variable} min-h-screen overflow-x-hidden bg-[#05070f] text-white antialiased`}
-      >
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+      <body className="min-h-screen overflow-x-hidden bg-[#090B09] text-[#F1F2EC] antialiased selection:bg-[#637545] selection:text-[#F1F2EC]">
         <Navbar />
-        <main className="relative w-full pt-20 sm:pt-24">
-          {children}
-        </main>
+        <main className="relative w-full">{children}</main>
       </body>
     </html>
   );

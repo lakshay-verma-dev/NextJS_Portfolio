@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { chatbot } from "@/assets/Chatbot";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, X, Sparkles, ChevronDown } from "lucide-react";
 import * as Tooltip from "@radix-ui/react-tooltip";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,55 +15,75 @@ export function Chatbot() {
   };
 
   return (
-    <div className="fixed bottom-8 left-8 z-50">
+    <div className="fixed bottom-6 left-6 z-50">
       {!isOpen ? (
         <Tooltip.Provider delayDuration={100}>
           <Tooltip.Root>
             <Tooltip.Trigger asChild>
-              <button
-                onClick={() => setIsOpen(true)}
-                className="w-14 h-14 cursor-pointer rounded-full bg-purple-600 text-white flex items-center justify-center 
-                shadow-[0_0_15px_3px_rgba(192,132,252,0.8)] 
-                transition duration-300"
-              >
-                <MessageCircle className="w-6 h-6" />
-              </button>
+              <div>
+                <MagneticButton strength={0.3} activeScale={1.1}>
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(true)}
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-sage-primary/40 bg-forest-card text-sage-primary shadow-xl shadow-black/80 transition duration-300 hover:border-sage-primary hover:bg-forest-elevated hover:shadow-[0_0_20px_rgba(99,117,69,0.3)]"
+                    aria-label="Ask questions"
+                  >
+                    <MessageCircle className="h-5 w-5" />
+                  </button>
+                </MagneticButton>
+              </div>
             </Tooltip.Trigger>
             <Tooltip.Portal>
               <Tooltip.Content
                 side="right"
-                className="rounded bg-black px-2 py-1 ml-2 text-white text-sm shadow-md z-50"
+                className="rounded-lg border border-forest-border bg-forest-card px-2.5 py-1 ml-2 text-xs font-mono text-content-primary shadow-md z-50"
               >
-                Ask Chatbot
+                Quick FAQ
               </Tooltip.Content>
             </Tooltip.Portal>
           </Tooltip.Root>
         </Tooltip.Provider>
       ) : (
-        <div className="relative w-80 max-w-sm bg-white dark:bg-gray-900 rounded-xl shadow-2xl p-4">
-          <div className="flex justify-between items-center mb-2">
-            <h2 className="text-lg font-semibold text-purple-700 dark:text-purple-300">
-              💬 Chatbot
-            </h2>
+        <div className="relative w-80 max-w-[calc(100vw-3rem)] rounded-2xl border border-forest-border bg-[#151C16] p-4 shadow-2xl shadow-black/90 backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-forest-border/60 pb-3 mb-3">
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest-elevated text-sage-primary">
+                <Sparkles className="h-3.5 w-3.5" />
+              </span>
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-sage-primary">
+                Quick Answers
+              </h3>
+            </div>
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
-              className="text-sm text-red-500 hover:text-red-700 font-bold"
+              className="flex h-6 w-6 items-center justify-center rounded-lg border border-forest-border text-content-muted transition hover:bg-forest-card hover:text-content-primary"
+              aria-label="Close"
             >
-              ✖
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="space-y-2">
+          <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
             {chatbot.map(({ question, answer }, idx) => (
-              <div key={idx}>
+              <div
+                key={idx}
+                className="rounded-xl border border-forest-border/50 bg-forest-card/50 overflow-hidden"
+              >
                 <button
+                  type="button"
                   onClick={() => toggleQuestion(idx)}
-                  className="w-full text-left bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 p-2 rounded-md hover:bg-purple-100 dark:hover:bg-purple-800 transition"
+                  className="flex w-full items-center justify-between p-2.5 text-left text-xs font-medium text-content-primary transition hover:bg-forest-elevated/60"
                 >
-                  {question}
+                  <span>{question}</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 shrink-0 text-sage-secondary transition-transform ${
+                      openIndex === idx ? "rotate-180 text-sage-primary" : ""
+                    }`}
+                  />
                 </button>
                 {openIndex === idx && (
-                  <div className="mt-2 ml-2 text-sm bg-purple-50 dark:bg-purple-900 p-2 rounded text-purple-900 dark:text-purple-100">
+                  <div className="border-t border-forest-border/40 bg-forest-subtle/80 p-2.5 text-xs leading-relaxed text-content-secondary">
                     {answer}
                   </div>
                 )}
@@ -74,3 +95,5 @@ export function Chatbot() {
     </div>
   );
 }
+
+export default Chatbot;

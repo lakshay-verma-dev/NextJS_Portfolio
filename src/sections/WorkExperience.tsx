@@ -1,447 +1,201 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
-import { experiences } from "@/assets/WorkExperince";
-import { Briefcase, Code, TerminalSquare } from "lucide-react";
-import { SectionHeader } from "@/components/SectionHeader";
-import { SectionWrapper } from "@/components/SectionWrapper";
+import React from "react";
 import { motion } from "framer-motion";
-import Tilt from "react-parallax-tilt";
-
-gsap.registerPlugin(ScrollTrigger);
+import {
+  Briefcase,
+  Calendar,
+  MapPin,
+  CheckCircle2,
+  GraduationCap,
+  Award,
+} from "lucide-react";
+import { experiences, educationAndCertifications } from "@/assets/WorkExperince";
+import { TiltCard } from "@/components/motion/TiltCard";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 export function WorkExperience() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const iconRef = useRef<HTMLDivElement>(null);
-
-  const storyRef = useRef<HTMLDivElement>(null);
-  const h2Ref = useRef<HTMLHeadingElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const textRef2 = useRef<HTMLDivElement>(null);
-  const statsRef = useRef<HTMLDivElement>(null);
-  const timelineFillRef = useRef<HTMLDivElement>(null);
-  const glow1Ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    const icon = iconRef.current;
-    const cards = cardsRef.current;
-
-    if (!icon || !cards.length || !container) return;
-
-    const triggers: ScrollTrigger[] = [];
-
-    // Card animations
-    cards.forEach((card) => {
-      if (!card) return;
-
-      const animation = gsap.fromTo(
-        card,
-        {
-          opacity: 0,
-          y: 40,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 85%",
-          },
-        },
-      );
-
-      if (animation.scrollTrigger) {
-        triggers.push(animation.scrollTrigger);
-      }
-    });
-
-    // Timeline icon movement
-    cards.forEach((card) => {
-      if (!card) return;
-
-      const trigger = ScrollTrigger.create({
-        trigger: card,
-        start: "top 60%",
-        end: "bottom 40%",
-        onEnter: () => moveIcon(card, icon),
-        onEnterBack: () => moveIcon(card, icon),
-      });
-
-      triggers.push(trigger);
-    });
-
-    function moveIcon(card: HTMLDivElement, icon: HTMLDivElement) {
-      if (!container) return;
-      const containerRect = container.getBoundingClientRect();
-      const cardRect = card.getBoundingClientRect();
-
-      const y =
-        cardRect.top -
-        containerRect.top +
-        cardRect.height / 2 -
-        icon.offsetHeight / 2;
-
-      gsap.to(icon, {
-        y,
-        duration: 0.35,
-        ease: "power2.out",
-        overwrite: true,
-      });
-    }
-
-    // Left section smooth animation
-    if (storyRef.current) {
-      gsap.fromTo(
-        storyRef.current,
-        {
-          opacity: 0,
-          y: 20,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: storyRef.current,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-        },
-      );
-    }
-
-    // Heading animation
-    if (h2Ref.current) {
-      gsap.fromTo(
-        h2Ref.current,
-        {
-          opacity: 0,
-          y: 20,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: h2Ref.current,
-            start: "top bottom-=100px",
-          },
-        },
-      );
-    }
-
-    // Text animation
-    if (textRef.current) {
-      gsap.fromTo(
-        textRef.current,
-        {
-          opacity: 0,
-          y: 10,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          delay: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: textRef.current,
-            start: "top bottom-=100px",
-          },
-        },
-      );
-    }
-
-    // Small heading animation
-    if (textRef2.current) {
-      gsap.fromTo(
-        textRef2.current,
-        {
-          opacity: 0,
-          y: 10,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          delay: 0.2,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: textRef2.current,
-            start: "top bottom-=100px",
-          },
-        },
-      );
-    }
-
-    // Stats animation
-    if (statsRef.current) {
-      gsap.fromTo(
-        statsRef.current.children,
-        {
-          opacity: 0,
-          y: 20,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.08,
-          duration: 0.5,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: statsRef.current,
-            start: "top 85%",
-          },
-        },
-      );
-    }
-
-    // Timeline fill
-    if (timelineFillRef.current && containerRef.current) {
-      gsap.set(timelineFillRef.current, {
-        height: "0%",
-      });
-
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top+=10% bottom",
-        end: "bottom-=20% bottom",
-        scrub: 0.3,
-        onUpdate: (self) => {
-          if (timelineFillRef.current) {
-            gsap.set(timelineFillRef.current, {
-              height: `${self.progress * 100}%`,
-            });
-          }
-        },
-      });
-    }
-
-    // Glow text
-    if (glow1Ref.current) {
-      gsap.fromTo(
-        glow1Ref.current,
-        {
-          opacity: 0.5,
-        },
-        {
-          opacity: 1,
-          duration: 1.5,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        },
-      );
-    }
-
-    return () => {
-      triggers.forEach((trigger) => trigger.kill());
-    };
-  }, []);
-
   return (
-    <SectionWrapper id="experience">
-      <SectionHeader>Work Experience</SectionHeader>
-
-      <div
-        ref={containerRef}
-        className="mx-auto flex w-full flex-col gap-10 lg:flex-row lg:gap-14"
-      >
-        {/* Left Side */}
-        <div
-          ref={storyRef}
-          className="flex-1 text-center lg:text-left z-10"
-        >
-          <h2
-            ref={h2Ref}
-            className="text-[28px] leading-tight font-bold text-white sm:text-[32px] md:text-[48px]"
-          >
-            My Professional Journey{" "}
-            <Code className="inline-block h-[30px] w-[30px] md:h-[50px] md:w-[50px] text-cyan-400" />
-            .{" "}
-            <span
-              ref={glow1Ref}
-              className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500"
-            >
-              Built with passion.
-            </span>
-          </h2>
-
-          <p
-            ref={textRef}
-            className="my-6 text-base leading-relaxed text-slate-300 sm:my-8 sm:text-lg"
-          >
-            Software Developer with 1.5+ years of hands-on experience building
-            production web apps, e-commerce storefronts, and full-stack platforms
-            with React, Next.js, Node.js, TypeScript, and Shopify.
-          </p>
-
-          <p
-            ref={textRef2}
-            className="mb-5 text-[14px] font-extrabold text-cyan-500 uppercase tracking-widest"
-          >
-            Core competencies include:
-          </p>
-
-          <div className="flex flex-col gap-3 lg:-ms-4" ref={statsRef}>
-            {[
-              "React / Next.js Applications",
-              "Shopify & Liquid Development",
-              "REST APIs & Integrations",
-              "Full Stack Engineering",
-              "Performance Optimization",
-            ].map((item) => (
-              <div
-                key={item}
-                className="w-fit rounded-xl bg-gradient-to-r from-cyan-900/40 to-transparent py-3 px-6 text-sm md:text-base font-medium text-cyan-100 border border-cyan-500/10"
-              >
-                {item}
-              </div>
-            ))}
+    <section id="experience" className="relative scroll-mt-24 py-20 sm:py-28 lg:py-32">
+      <div className="site-container">
+        {/* Section Header with 3D Entrance */}
+        <ScrollReveal yOffset={24} rotateX={4} className="mb-14 sm:mb-18">
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-sage-primary">
+            <span>02</span>
+            <span className="h-px w-6 bg-sage-muted" />
+            <span>Experience</span>
           </div>
-        </div>
+          <h2 className="heading-section mt-3 font-heading font-bold text-content-primary">
+            Professional track record & hands-on development.
+          </h2>
+          <p className="mt-3 max-w-2xl text-editorial text-content-secondary">
+            Demonstrated engineering experience developing client-facing applications,
+            production eCommerce solutions, and financial market software.
+          </p>
+        </ScrollReveal>
 
-        {/* Timeline */}
-        <div className="timeline-container relative flex w-full flex-1 flex-col gap-8 border-l border-cyan-800/50 pl-6 sm:gap-10 sm:pl-8 md:pl-14">
-          {/* Timeline Fill */}
+        {/* Experience Timeline */}
+        <div className="relative mx-auto flex flex-col gap-10">
+          {/* Vertical spine */}
           <div
-            ref={timelineFillRef}
-            className="absolute left-0 top-0 w-[2px] rounded-full bg-cyan-400"
-            style={{ height: "0%" }}
+            className="absolute left-4 top-4 bottom-4 w-px bg-gradient-to-b from-sage-primary/40 via-sage-secondary/20 to-transparent sm:left-6 md:left-8"
+            aria-hidden="true"
           />
 
-          {/* Moving Icon */}
-          <div
-            ref={iconRef}
-            className="absolute top-0 -left-[18px] z-20 flex h-9 w-9 items-center justify-center rounded-full border-2 border-cyan-400 bg-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.5)] sm:-left-[23px] sm:h-12 sm:w-12"
-          >
-            <Briefcase className="h-4 w-4 text-cyan-400 sm:h-5 sm:w-5" />
-          </div>
-
-          {experiences.map((item, index) => (
-            <div
-              key={item.id}
-              ref={(el) => {
-                cardsRef.current[index] = el;
-              }}
+          {experiences.map((exp, idx) => (
+            <motion.div
+              key={exp.id}
+              initial={{ opacity: 0, y: 32, rotateX: 6 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformPerspective: 1000 }}
+              className="relative pl-12 sm:pl-16 md:pl-20"
             >
-              <Tilt
-                tiltMaxAngleX={5}
-                tiltMaxAngleY={5}
-                scale={1.01}
-                transitionSpeed={400}
-                glareEnable={false}
-                className="relative"
-              >
-                <motion.div
-                  whileHover={{
-                    scale: 1.01,
-                    y: -2,
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 220,
-                    damping: 18,
-                  }}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-4 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-cyan-400/30 hover:shadow-cyan-500/10 sm:p-6"
-                >
-                  {/* Glow */}
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.12),transparent_45%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              {/* Timeline marker with animated glow */}
+              <div className="absolute left-4 top-3 -translate-x-1/2 sm:left-6 md:left-8">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-sage-primary/50 bg-forest-card shadow-[0_0_14px_rgba(99,117,69,0.35)] transition-transform duration-300 hover:scale-110">
+                  <Briefcase className="h-3.5 w-3.5 text-sage-primary" />
+                </span>
+              </div>
 
-                  {/* Header */}
-                  <div className="relative z-10 flex flex-col gap-4">
-                    <div className="flex gap-3 sm:gap-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-950/60 sm:h-14 sm:w-14">
-                        <TerminalSquare className="h-5 w-5 text-cyan-300 sm:h-7 sm:w-7" />
+              {/* Card with 3D Tilt */}
+              <TiltCard maxTilt={4.5} enableSpotlight={true}>
+                <div className="forest-card rounded-2xl p-6 sm:p-8">
+                  {/* Header row */}
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-forest-border bg-forest-subtle px-3 py-1 font-mono text-xs text-sage-primary">
+                        {exp.status === "Present" ? (
+                          <>
+                            <span className="h-1.5 w-1.5 rounded-full bg-sage-primary status-pulse" />
+                            <span>Current Role</span>
+                          </>
+                        ) : (
+                          <span>Previous Engagement</span>
+                        )}
+                      </span>
+
+                      <h3 className="heading-card mt-2.5 font-bold text-content-primary">
+                        {exp.role}
+                      </h3>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-sage-secondary">
+                        <span className="font-semibold text-content-primary">
+                          {exp.company}
+                        </span>
+                        <span>•</span>
+                        <span className="inline-flex items-center gap-1 text-content-muted">
+                          <MapPin className="h-3.5 w-3.5 text-sage-muted" />
+                          {exp.location} ({exp.workMode})
+                        </span>
                       </div>
+                    </div>
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                          <h3 className="text-lg font-bold text-cyan-300 sm:text-xl md:text-2xl">
-                            {item.role}
-                          </h3>
-                          <span className="inline-flex w-fit rounded-full border border-cyan-500/20 bg-cyan-950/70 px-3 py-1 text-xs font-semibold text-cyan-300 sm:text-sm">
-                            {item.duration}
-                          </span>
-                        </div>
-
-                        <p className="mt-1 text-base font-medium text-slate-100 sm:text-lg">
-                          {item.company}
-                        </p>
-
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          <span className="rounded-full border border-cyan-500/20 bg-cyan-950/60 px-3 py-1 text-xs text-cyan-300">
-                            {item.location}
-                          </span>
-
-                          <span className="rounded-full border border-fuchsia-500/20 bg-fuchsia-950/30 px-3 py-1 text-xs text-fuchsia-300">
-                            {item.workMode}
-                          </span>
-
-                          <span className="rounded-full border border-orange-500/20 bg-orange-950/30 px-3 py-1 text-xs text-orange-300">
-                            {item.jobType}
-                          </span>
-                        </div>
-                      </div>
+                    {/* Duration */}
+                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-forest-border bg-forest-subtle px-3.5 py-1.5 font-mono text-xs text-content-secondary self-start">
+                      <Calendar className="h-3.5 w-3.5 text-sage-primary" />
+                      <span>{exp.duration}</span>
                     </div>
                   </div>
 
-                  {/* Description */}
-                  <div className="relative z-10 mt-5">
-                    <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                      {item.description}
-                    </p>
+                  {/* Short overview */}
+                  <p className="mt-4 text-sm leading-relaxed text-content-secondary">
+                    {exp.summary}
+                  </p>
+
+                  {/* Key Contributions */}
+                  <div className="mt-6 border-t border-forest-border/40 pt-5">
+                    <h4 className="mb-3 font-mono text-xs uppercase tracking-wider text-sage-primary">
+                      Key Contributions & Responsibilities
+                    </h4>
+                    <ul className="space-y-2.5">
+                      {exp.highlights.map((item, hIdx) => (
+                        <li key={hIdx} className="flex items-start gap-2.5 text-sm text-content-secondary">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage-secondary" />
+                          <span className="leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   {/* Technologies */}
-                  <div className="relative z-10 mt-5">
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-cyan-400 sm:mb-3 sm:text-sm">
-                      Technologies
+                  <div className="mt-6 border-t border-forest-border/40 pt-5">
+                    <h4 className="mb-2.5 font-mono text-xs uppercase tracking-wider text-content-muted">
+                      Core Technologies
                     </h4>
-
                     <div className="flex flex-wrap gap-2">
-                      {item.technologies.map((tech: string, i: number) => (
+                      {exp.technologies.map((tech) => (
                         <span
-                          key={i}
-                          className="rounded-lg border border-cyan-500/20 bg-cyan-950/40 px-2.5 py-1 text-xs text-cyan-100 sm:px-3 sm:py-1.5 sm:text-sm"
+                          key={tech}
+                          className="rounded-lg border border-forest-border bg-forest-subtle/80 px-2.5 py-1 font-mono text-xs text-content-primary transition hover:border-sage-primary/40 hover:bg-forest-elevated"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
                   </div>
-
-                  {/* Projects */}
-                  <div className="relative z-10 mt-5">
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-fuchsia-400 sm:mb-3 sm:text-sm">
-                      Highlight Projects
-                    </h4>
-
-                    <div className="flex flex-wrap gap-2">
-                      {item.projects.map((project: string, i: number) => (
-                        <span
-                          key={i}
-                          className="rounded-lg border border-fuchsia-500/20 bg-fuchsia-950/20 px-2.5 py-1 text-xs text-fuchsia-200 sm:px-3 sm:py-1.5 sm:text-sm"
-                        >
-                          {project}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              </Tilt>
-            </div>
+                </div>
+              </TiltCard>
+            </motion.div>
           ))}
         </div>
+
+        {/* Education & Certifications Sub-block */}
+        <div className="mt-20 pt-12 border-t border-forest-border/50">
+          <div className="mb-8">
+            <h3 className="font-heading text-xl font-bold text-content-primary">
+              Education & Certifications
+            </h3>
+            <p className="text-xs text-content-muted mt-1">
+              Academic foundation and certified multimedia training.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {educationAndCertifications.map((item, idx) => (
+              <ScrollReveal
+                key={idx}
+                delay={idx * 0.08}
+                yOffset={20}
+                rotateX={4}
+                className="h-full"
+              >
+                <TiltCard maxTilt={5.5} enableSpotlight={true} className="h-full">
+                  <div className="forest-card flex h-full flex-col justify-between rounded-xl p-5">
+                    <div>
+                      <div className="mb-3 flex items-center justify-between">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-forest-border bg-forest-subtle text-sage-primary">
+                          {item.type === "degree" ? (
+                            <GraduationCap className="h-4 w-4" />
+                          ) : (
+                            <Award className="h-4 w-4" />
+                          )}
+                        </span>
+                        <span className="rounded-full border border-forest-border bg-forest-subtle px-2 py-0.5 font-mono text-[10px] text-sage-secondary">
+                          {item.tag}
+                        </span>
+                      </div>
+
+                      <h4 className="text-sm font-semibold text-content-primary">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1 text-xs text-content-secondary">
+                        {item.institution}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-forest-border/40 font-mono text-[11px] text-content-muted">
+                      {item.duration}
+                    </div>
+                  </div>
+                </TiltCard>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }
+
+export default WorkExperience;

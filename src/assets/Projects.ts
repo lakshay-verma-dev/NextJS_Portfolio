@@ -1,382 +1,137 @@
 export type ProjectDetail = {
   overview: string;
+  category: string;
+  role: string;
+  duration: string;
   features: string[];
   challenges: string[];
   learnings: string[];
-  role: string;
-  duration: string;
   impact?: string;
 };
 
 export type Project = {
   id: string;
   title: string;
-  description: string; // Short description for card
-  detailedInfo: ProjectDetail; // Detailed information for modal
+  slug: string;
+  category: string;
+  description: string;
+  detailedInfo: ProjectDetail;
   tech: string[];
-  github?: string;
   live?: string;
-  tag?: string;
-  type?: "personal" | "company";
-  imageUrl?: string;
+  status: string;
+  type: "client" | "company" | "production";
+  highlights: string[];
+  previewTheme: {
+    badge: string;
+    accent: string;
+    tagline: string;
+  };
 };
 
-export const personalProjects: Project[] = [
+export const featuredProjects: Project[] = [
   {
-    id: "personal-001",
-    title: "Personal Portfolio Website",
-    description: "A modern Next.js and TypeScript portfolio showcasing my frontend skills and contributions.",
-    detailedInfo: {
-      overview: "A responsive, animated frontend portfolio built with Next.js and TypeScript. Features include GitHub/LeetCode integrations, an interactive resume viewer, custom cursor, and a contact form",
-      features: [
-        "Built entirely with Next.js and TypeScript",
-        "Interactive Resume Viewer in modal",
-        "Scroll-based animations with Framer Motion",
-        "GitHub & LeetCode integration",
-        "Custom animated cursor",
-        "Contact form with EmailJS"
-      ],
-      challenges: [
-        "Building smooth animations with performance",
-        "Dynamic GitHub/LeetCode data integration",
-        "Ensuring responsiveness across devices"
-      ],
-      learnings: [
-        "Type-safe development with TypeScript",
-        "Framer Motion for scroll-based animations",
-        "Next.js App Router usage with TypeScript",
-        "Frontend form integration with EmailJS and feedback flow",
-        "UI design with Tailwind CSS and Bootstrap"
-      ],
-      role: "Frontend Developer",
-      duration: "15 days",
-      impact: "Improved personal branding and interactive user experience"
-    },
-    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Framer Motion", "EmailJS", "Bootstrap"],
-    github: "https://github.com/lakshay-verma-dev/NextJS_Portfolio",
-    live: "https://lakshayverma-portfolio.vercel.app",
-    tag: "Complete",
-    type: "personal",
-    imageUrl: "/projects/portfolio.png"
-  },
-  
-  {
-    id: "personal-002",
-    title: "Book Inventory Management System",
-    description: "Full-stack app for book inventory with secure authentication and payment processing.",
-    detailedInfo: {
-      overview: "A full-stack system to manage book inventory, sales, and user activities with secure login and online payments.",
-      features: [
-        "Secure login with JWT and OTP via NodeMailer",
-        "Add, edit, delete, and search books in real time",
-        "Stripe integration for secure payments",
-        "Admin dashboard with sales analytics",
-        "Responsive UI with form validations"
-      ],
-      challenges: [
-        "Securing user authentication and payment flows",
-        "Efficient database querying",
-        "Building dynamic admin dashboards"
-      ],
-      learnings: [
-        "Authentication using JWT and NodeMailer",
-        "Integrating Stripe and handling secure transactions",
-        "Form validations and performance optimization",
-        "Using Redux Toolkit for state management"
-      ],
-      role: "Full Stack Developer",
-      duration: "2 months",
-      impact: "Streamlined book management for sellers and buyers"
-    },
-    tech: [
-      "React.js",
-      "Redux Toolkit",
-      "Node.js",
-      "Express.js",
-      "Tailwind CSS",
-      "MongoDB Atlas",
-      "JWT",
-      "NodeMailer",
-      "Stripe",
-      "Bootstrap",
-      "Render"
-    ],
-    github: "https://github.com/lakshay-verma-dev/inventory-hub",
-    live: "https://inventory-hub-1.onrender.com",
-    tag: "Complete",
-    type: "personal",
-    imageUrl: "/projects/inventory.png"
-  },
-  {
-    id: "personal-003",
-    title: "Store Sync (Droply)",
-    description: "Dropbox-inspired file sharing app with real-time sync and image optimization.",
-    detailedInfo: {
-      overview: "Droply is a cloud storage platform inspired by Dropbox. It supports real-time file sync, image optimization, and user access management. Built using Next.js App Router with server actions, it's optimized for performance and scalability.",
-      features: [
-        "Secure file upload and storage",
-        "Real-time synchronization of files",
-        "Image optimization with ImageKit",
-        "Authentication using Clerk",
-        "Role-based access and file sharing",
-        "Progressive file upload indicators"
-      ],
-      challenges: [
-        "Achieving real-time sync using server actions",
-        "Handling image uploads and optimization seamlessly",
-        "Balancing frontend responsiveness with backend processing"
-      ],
-      learnings: [
-        "Deep integration of Clerk for auth",
-        "Using ImageKit for CDN-level image transformation",
-        "Database operations with Drizzle ORM and Neon",
-        "Next.js Server Components and RSC patterns"
-      ],
-      role: "Full Stack Developer (Frontend Focused)",
-      duration: "In Progress",
-      impact: "A modern file sharing solution under development to streamline file access and collaboration"
-    },
-    tech: ["Next.js", "Clerk", "ImageKit", "Drizzle", "Neon", "Zod"],
-    github: "https://github.com/lakshay-verma-dev/StoreSync",
-    live: "",
-    tag: "In Progress",
-    type: "personal",
-    imageUrl: "/projects/storesync.png"
-  }
-];
-
-
-export const companyProjects: Project[] = [
-  {
-    id: "company-001",
+    id: "project-tsl",
     title: "Taekwondo Super League (TSL)",
+    slug: "taekwondo-super-league",
+    category: "Full Stack Sports Management Platform",
     description:
-      "Full-stack sports league management platform with multi-role registrations, admin dashboard, and auction flows.",
+      "A comprehensive sports league management platform designed to manage athlete registrations, club operations, and competition workflows. Implemented face detection for profile photo verification, Cashfree-powered Aadhaar verification, and Cashfree Payment Gateway integration for online registration payments. Also includes administrative dashboards, Cloudinary media management, and REST API integrations.",
     detailedInfo: {
+      category: "Full Stack Sports Management Platform",
       overview:
-        "Developed a full-stack sports league management platform for Taekwondo Super League with athlete, coach, referee, team manager, sponsor, and auction registrations. Includes a dynamic admin dashboard, team and media management, Cloudinary integration, REST APIs, and production deployment using Railway with Cloudflare DNS.",
+        "Taekwondo Super League (TSL) is a production full-stack sports platform engineered to orchestrate end-to-end competition operations, multi-role registrations, and verified participant workflows. The platform incorporates automated face detection for profile photo validation, Cashfree Aadhaar verification for participant identity confirmation, and Cashfree Payment Gateway for online registration payments, alongside dynamic administrative dashboards, Cloudinary media processing, and production deployment on Railway with Cloudflare DNS.",
       features: [
-        "Multi-role registration for athletes, coaches, referees, team managers, and sponsors",
-        "Auction registration and league workflow management",
-        "Dynamic admin dashboard for operations and oversight",
-        "Team and media management with Cloudinary",
-        "REST APIs and production deployment on Railway with Cloudflare DNS",
+        "Face Detection: Integrated face detection functionality for profile photo verification, assessing uploaded photos for suitability, visibility, and quality",
+        "Aadhaar Verification (Cashfree): Integrated Cashfree Aadhaar verification functionality to confirm participant identity seamlessly within the registration workflow",
+        "Payment Gateway (Cashfree): Integrated Cashfree Payment Gateway for secure online registration fee collection and automated transaction reconciliation",
+        "Multi-role registration workflows for athletes, coaches, referees, team managers, and sponsors",
+        "Dynamic administrative dashboard for real-time tournament operations and participant roster validation",
+        "Cloudinary media asset pipeline for athlete photos, club documentation, and official league assets",
+        "Production deployment orchestrated on Railway with Cloudflare DNS and edge security"
       ],
       challenges: [
-        "Designing role-based registration and access flows",
-        "Managing media assets at scale with Cloudinary",
-        "Deploying and configuring production infrastructure with Railway and Cloudflare",
+        "Implementing separate and distinct verification steps for photo suitability (face detection) and legal identity (Cashfree Aadhaar) without adding excessive friction to the user registration funnel",
+        "Integrating Cashfree payment webhooks with automated registration status updates and invoice generation",
+        "Designing responsive administrative dashboards to manage tournament brackets and verify athlete credentials in real time during competitions"
       ],
       learnings: [
-        "Full-stack league platform architecture with Next.js and Node.js",
-        "Cloudinary media workflows",
-        "Production DNS and deployment with Railway and Cloudflare",
+        "Integrating biometric assessment tools (face detection) into frontend registration flows with immediate feedback",
+        "Configuring Cashfree Aadhaar KYC and Payment Gateway APIs with webhook idempotency and signature validation",
+        "Full-stack sports platform architecture using Next.js, Node.js, Cloudinary, and MongoDB",
+        "Production deployment management using Railway and Cloudflare edge network configurations"
       ],
       role: "Full Stack Developer",
-      duration: "Contract / Client Project",
+      duration: "Client / Production Platform",
       impact:
-        "Enabled end-to-end league operations from registration to team and media management in production at tslind.com",
+        "Live and operational at tslind.com, serving athletes, coaches, and administrators with verified registrations and payment automation."
     },
     tech: [
-      "React.js",
       "Next.js",
-      "Lovable AI",
+      "React.js",
       "Node.js",
-      "MongoDB",
       "TypeScript",
+      "Cashfree API",
+      "Face Detection API",
       "Cloudinary",
+      "MongoDB",
       "Railway",
-      "Cloudflare DNS",
+      "Cloudflare DNS"
     ],
     live: "https://tslind.com",
-    tag: "Work",
-    type: "company",
-  },
-  {
-    id: "company-002",
-    title: "Skor – Safe Rental Platform",
-    description:
-      "Bilingual (ES/EN) rental transparency platform connecting tenants and landlords with portals and dashboards.",
-    detailedInfo: {
-      overview:
-        "Bilingual (ES/EN) rental transparency platform connecting tenants and landlords. Developed tenant and landlord portals with authentication, interactive feature walkthroughs, and real-time dashboards.",
-      features: [
-        "Tenant and landlord portals with authentication",
-        "Bilingual experience (Spanish / English)",
-        "Interactive feature walkthroughs for onboarding",
-        "Real-time dashboards for rental transparency",
-        "Responsive design across devices",
-      ],
-      challenges: [
-        "Building dual-role portals with clear user journeys",
-        "Supporting bilingual UI without breaking UX",
-        "Designing guided walkthroughs that aid adoption",
-      ],
-      learnings: [
-        "Multi-role rental product UX",
-        "Feature walkthrough patterns for complex apps",
-        "Responsive dashboard design for real-estate workflows",
-      ],
-      role: "Frontend Developer",
-      duration: "Company Project",
-      impact:
-        "Improved transparency and onboarding for tenants and landlords at app.skortorent.com",
-    },
-    tech: [
-      "React.js",
-      "JavaScript",
-      "REST APIs",
-      "Responsive Design",
-      "Feature Walkthroughs",
+    status: "Production",
+    type: "production",
+    highlights: [
+      "Face detection photo verification",
+      "Cashfree Aadhaar verification",
+      "Cashfree Payment Gateway integration",
+      "Dynamic administrative dashboards"
     ],
-    live: "https://app.skortorent.com",
-    tag: "Work",
-    type: "company",
+    previewTheme: {
+      badge: "League Operations & Verification",
+      accent: "#637545",
+      tagline: "Face Detection • Cashfree Aadhaar & Payments"
+    }
   },
   {
-    id: "company-003",
-    title: "EquiCare – Horse Management Platform",
+    id: "project-trading-analytics",
+    title: "Trading Analytics Platform",
+    slug: "trading-analytics-platform",
+    category: "Real-Time Options & Market Analytics",
     description:
-      "Horse management platform for owners and stable managers with profiles, feed tracking, and event calendars.",
+      "A robust trading analytics platform designed to monitor real-time market data for options trading. Integrated Dhan API for live market prices and Telegram Bot API for instant trade alerts, including stop-loss and target updates. Features role-based dashboards for analysts and administrators, performance monitoring, and trade execution capabilities.",
     detailedInfo: {
+      category: "Real-Time Options & Trading Platform",
       overview:
-        "Horse management platform for horse owners and stable managers. Developed stable management, horse profiles, feed tracking, a custom calendar-based event management system, and responsive dashboards to streamline daily operations.",
+        "The Trading Analytics Platform is a specialized financial monitoring software engineered to track real-time options market data, calculate live risk metrics, and automate trade notifications. Built with a high-performance React and Redux frontend backed by FastAPI (Python), DuckDB, and PostgreSQL, the platform integrates the Dhan API for low-latency live tick streaming and the Telegram Bot API for automated trade alerts, stop-loss triggers, and target updates.",
       features: [
-        "Stable management for owners and managers",
-        "Horse profiles and operational records",
-        "Feed tracking workflows",
-        "Custom calendar-based event management",
-        "Responsive operational dashboards",
+        "Real-time options market data tracking with low-latency price updates via Dhan API",
+        "Automated trade notifications and instant alert dispatch via Telegram Bot API",
+        "Real-time stop-loss and target price update notifications for active trading strategies",
+        "Role-based operational dashboards for analysts to post trades and administrators to manage permissions",
+        "Trading performance monitoring, historical trade log analytics, and risk management tracking",
+        "Trade execution capabilities and real-time LTP tracking across multiple option strikes",
+        "Hybrid database architecture utilizing DuckDB for rapid analytical aggregation and PostgreSQL for transactional records"
       ],
       challenges: [
-        "Modeling complex stable and horse operational data",
-        "Building a flexible calendar for equestrian events",
-        "Keeping dashboards clear for daily stable workflows",
+        "Handling high-frequency live market data streams without lagging or degrading browser responsiveness",
+        "Structuring automated Telegram Bot alert queues with zero dropped messages during volatile market swings",
+        "Architecting dual database queries using DuckDB for instant option chain aggregation alongside persistent PostgreSQL trade histories",
+        "Deploying and tuning high-availability backend services on AWS EC2 instances"
       ],
       learnings: [
-        "Domain-driven frontend for livestock/stable ops",
-        "Calendar and event UX patterns",
-        "Next.js and TypeScript for structured product UI",
-      ],
-      role: "Frontend Developer",
-      duration: "Company Project",
-      impact:
-        "Streamlined daily stable operations for horse owners and managers at app.equicare.com.au",
-    },
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "REST APIs"],
-    live: "https://app.equicare.com.au",
-    tag: "Work",
-    type: "company",
-  },
-  {
-    id: "company-004",
-    title: "Liquid of Life – Water Filtration Store",
-    description:
-      "Shopify e-commerce store with custom themes, Liquid sections, and optimized shopping experiences.",
-    detailedInfo: {
-      overview:
-        "Developed a complete Shopify e-commerce store by building custom themes, reusable Liquid sections, dynamic product templates, collection pages, and cart enhancements, delivering a responsive and optimized shopping experience.",
-      features: [
-        "Custom Shopify theme development",
-        "Reusable Liquid sections and blocks",
-        "Dynamic product and collection templates",
-        "Cart enhancements for conversion",
-        "Responsive and optimized storefront experience",
-      ],
-      challenges: [
-        "Building flexible Liquid components for reuse",
-        "Balancing design fidelity with Shopify constraints",
-        "Optimizing storefront performance and UX",
-      ],
-      learnings: [
-        "Shopify theme and Liquid architecture",
-        "E-commerce templates and section systems",
-        "Storefront performance and conversion patterns",
-      ],
-      role: "Shopify / Frontend Developer",
-      duration: "Company Project",
-      impact:
-        "Delivered a complete responsive storefront for water filtration products at liquidoflife.net",
-    },
-    tech: ["Shopify", "Liquid", "Theme Customization"],
-    live: "https://liquidoflife.net",
-    tag: "Work",
-    type: "company",
-  },
-  {
-    id: "company-005",
-    title: "ChampsBase – Sports Betting & Casino Guide",
-    description:
-      "Global multi-language sports betting and casino guide with SEO-optimised, locale-aware pages.",
-    detailedInfo: {
-      overview:
-        "Global multi-language sports betting and casino guide. Developed SEO-optimised, locale-aware pages across five markets with affiliate integrations, dynamic content rendering, and responsible-gaming sections.",
-      features: [
-        "Multi-language support (EN / FR / ES / PT-BR / PT-PT)",
-        "SEO-optimised locale-aware pages",
-        "Affiliate integrations and dynamic content",
-        "Responsible-gaming sections",
-        "Responsive Next.js frontends with Tailwind CSS",
-      ],
-      challenges: [
-        "Maintaining consistent UX across five locales",
-        "SEO and routing for multi-market content",
-        "Integrating affiliate and dynamic content safely",
-      ],
-      learnings: [
-        "Multi-locale Next.js content architecture",
-        "SEO patterns for international affiliate sites",
-        "Responsible-gaming and compliance content structure",
-      ],
-      role: "Frontend Developer",
-      duration: "Company Project",
-      impact:
-        "Shipped a multi-market guide experience at champsbase.com across five languages",
-    },
-    tech: [
-      "React.js",
-      "Next.js",
-      "Tailwind CSS",
-      "Multi-language (EN/FR/ES/PT-BR/PT-PT)",
-    ],
-    live: "https://champsbase.com",
-    tag: "Work",
-    type: "company",
-  },
-  {
-    id: "company-006",
-    title: "Trade Monitoring Software",
-    description:
-      "Real-time monitoring system for options trading with Dhan API and Telegram bot alerts.",
-    detailedInfo: {
-      overview:
-        "A robust trading analytics platform designed to track real-time market data for options trading. Integrated with Dhan API for live price data and Telegram Bot API for instant trade alerts and stop loss/target updates. Features role-based dashboards for analysts and admins with performance monitoring and trade execution capabilities.",
-      features: [
-        "Real-time market data tracking using Dhan API",
-        "Instant trade notifications via Telegram Bot API",
-        "Role-based dashboard for analysts and admins",
-        "Automated stop-loss and target alert system",
-        "Advanced analytics dashboard with trade history",
-        "Responsive UI optimized for traders",
-      ],
-      challenges: [
-        "Efficiently handling real-time data streams",
-        "Maintaining high system reliability and uptime",
-        "Integrating external APIs securely and effectively",
-      ],
-      learnings: [
-        "Real-time data processing with WebSocket and APIs",
-        "Integrating Dhan API and Telegram Bot for automation",
-        "FastAPI backend development and optimization",
-        "Deploying and scaling backend on AWS EC2 with DuckDB and PostgreSQL",
+        "Real-time market data streaming patterns using WebSocket and RESTful Dhan API endpoints",
+        "Asynchronous backend development and concurrency optimization with Python FastAPI",
+        "Automating trading alerts, multi-group notifications, and status broadcasts using Telegram Bot API",
+        "State management for rapid price fluctuations using Redux and React component memoization",
+        "Cloud infrastructure deployment and performance monitoring on AWS EC2"
       ],
       role: "Full Stack Developer",
       duration: "6 months",
       impact:
-        "Enabled faster trading decisions and improved transparency with real-time insights and alerts",
+        "Empowered analysts and traders with real-time options insights, automated Telegram alerts, and unified role-based dashboards."
     },
     tech: [
-      "React",
+      "React.js",
       "Redux",
       "Python",
       "FastAPI",
@@ -385,13 +140,242 @@ export const companyProjects: Project[] = [
       "DuckDB",
       "Dhan API",
       "Telegram Bot API",
-      "AWS EC2",
+      "AWS EC2"
     ],
-    github: "",
-    live: "",
-    tag: "Work",
-    type: "company",
-    imageUrl: "/projects/trading.png",
+    live: "https://trade.dilsetrader.in/",
+    status: "Production Platform",
+    type: "production",
+    highlights: [
+      "Real-time options market tracking",
+      "Dhan API live data integration",
+      "Telegram Bot automated trade alerts",
+      "Role-based analyst & admin dashboards"
+    ],
+    previewTheme: {
+      badge: "Financial Analytics & Execution",
+      accent: "#9BA685",
+      tagline: "Dhan API • Telegram Bot • FastAPI"
+    }
   },
+  {
+    id: "project-kenzari",
+    title: "Kenzari Jewellery E-Commerce",
+    slug: "kenzari",
+    category: "Luxury Jewellery eCommerce Platform",
+    description:
+      "A modern jewellery eCommerce platform featuring dedicated role-based portals for administrators, retailers, and affiliates with Stripe payments, dynamic multi-attribute filtering, and real-time analytics.",
+    detailedInfo: {
+      category: "eCommerce Platform",
+      overview:
+        "Kenzari is a sophisticated UK-based jewellery eCommerce platform architected with Next.js and Node.js. It features curated product catalogues, dynamic multi-attribute filtering (by category, price, gemstone, and precious material), and a comprehensive role-based operational dashboard for Super Admins, Retailers, and Affiliates to manage inventory, wholesale pricing, and affiliate commissions with real-time analytics.",
+      features: [
+        "Dedicated role-based portals for Super Admins, Retailers, and Affiliate partners",
+        "Dynamic catalogue filtering by category, gemstone type, metal material, and pricing tiers",
+        "Secure Stripe payment processing with multi-currency checkout support",
+        "Retailer wholesale ordering workflows and commission tracking for affiliates",
+        "Real-time sales, inventory, and order analytics dashboard",
+        "Responsive, high-aesthetic storefront built with Next.js and Tailwind CSS"
+      ],
+      challenges: [
+        "Building a unified multi-role dashboard while keeping permissions strictly segregated",
+        "Structuring complex jewellery variant hierarchies with distinct pricing matrices",
+        "Optimizing high-resolution gemstone imagery without compromising page speed"
+      ],
+      learnings: [
+        "Role-based access control (RBAC) patterns in Next.js and Node.js backend services",
+        "Stripe payment gateway integration with webhook confirmation workflows",
+        "State synchronization and server-side filtering patterns for premium eCommerce"
+      ],
+      role: "Full Stack Developer",
+      duration: "Client Project",
+      impact:
+        "Delivered a complete, scalable jewellery platform enabling retailers and affiliates to operate seamlessly."
+    },
+    tech: [
+      "Next.js",
+      "Node.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "REST APIs",
+      "Stripe"
+    ],
+    status: "Client Project",
+    type: "client",
+    highlights: [
+      "Role-based multi-portal dashboard",
+      "Stripe checkout integration",
+      "Dynamic catalogue filtering",
+      "Real-time analytics engine"
+    ],
+    previewTheme: {
+      badge: "Multi-Role eCommerce",
+      accent: "#637545",
+      tagline: "Admins, Retailers & Affiliates"
+    }
+  },
+  {
+    id: "project-skor",
+    title: "Skor – Safe Rental Platform",
+    slug: "skor",
+    category: "Rental Transparency Platform",
+    description:
+      "A bilingual English and Spanish platform connecting tenants and landlords through dedicated portals and transparent rental workflows, interactive onboarding walkthroughs, and real-time dashboards.",
+    detailedInfo: {
+      category: "Rental Transparency Platform",
+      overview:
+        "Skor is a bilingual (ES/EN) rental platform designed to bring fairness, accountability, and transparency to the rental housing ecosystem. The application provides dedicated, intuitive portals for both tenants and landlords, seamless authentication flows, interactive feature walkthroughs, and real-time dashboards to track leases, rental histories, and payment verifications.",
+      features: [
+        "Dedicated tenant and landlord portals with verified authentication",
+        "Bilingual architecture supporting seamless Spanish and English user experiences",
+        "Interactive onboarding walkthroughs guiding first-time users through the verification flow",
+        "Real-time property dashboards showing lease statuses, requests, and score metrics",
+        "Mobile-first responsive frontend built with React.js and modern component systems"
+      ],
+      challenges: [
+        "Designing clear user journeys that cater to two distinct audiences (landlords and tenants)",
+        "Maintaining parity across bilingual UI states without text overflow or layout breakages",
+        "Structuring interactive product onboarding guides without frustrating experienced users"
+      ],
+      learnings: [
+        "Bilingual application architectures and internationalization best practices",
+        "Feature walkthrough patterns and user onboarding state management",
+        "Designing intuitive real-estate data visualization dashboards"
+      ],
+      role: "Frontend Developer",
+      duration: "Company Project",
+      impact:
+        "Shipped in production at app.skortorent.com, helping improve transparency and trust between tenants and property owners."
+    },
+    tech: [
+      "React.js",
+      "JavaScript",
+      "REST APIs",
+      "Responsive Design",
+      "Feature Walkthroughs"
+    ],
+    live: "https://app.skortorent.com",
+    status: "Production",
+    type: "production",
+    highlights: [
+      "Bilingual (ES/EN) UI support",
+      "Dual tenant & landlord portals",
+      "Interactive onboarding walkthrough",
+      "Real-time rental dashboards"
+    ],
+    previewTheme: {
+      badge: "Bilingual Platform",
+      accent: "#9BA685",
+      tagline: "Tenant & Landlord Verification"
+    }
+  },
+  {
+    id: "project-equicare",
+    title: "EquiCare – Horse Management Platform",
+    slug: "equicare",
+    category: "Equestrian & Stable Management Platform",
+    description:
+      "A specialized horse stable management platform engineered to manage horse profiles, nutritional feed tracking, and custom manual calendar-based event operations.",
+    detailedInfo: {
+      category: "Horse Management Platform",
+      overview:
+        "EquiCare is an Australian equestrian management platform created for horse owners, trainers, and stable managers. Developed using Next.js and TypeScript, the platform streamlines daily barn operations through detailed horse health and identity profiles, granular daily feed tracking, and a custom manual calendar-based event management system built specifically for stable schedules and veterinary appointments.",
+      features: [
+        "Comprehensive horse profile records (pedigree, medical notes, training logs)",
+        "Nutritional feed tracking with morning, noon, and evening feeding schedules",
+        "Custom manual calendar-based event scheduling (veterinary visits, farrier checkups, training sessions)",
+        "Stable manager dashboards with occupancy metrics and daily task boards",
+        "Type-safe component architecture built with Next.js and Tailwind CSS"
+      ],
+      challenges: [
+        "Modeling complex multi-feed schedules across dozens of horses in a single stable",
+        "Building a custom calendar interface from scratch tailored to equestrian schedules rather than generic calendar templates",
+        "Ensuring mobile responsiveness so stable hands can update records directly in the field"
+      ],
+      learnings: [
+        "Designing custom calendar views and recurring event logic without heavy third-party dependencies",
+        "Domain-driven frontend design for specialized operational industries",
+        "Type-safe form workflows using TypeScript and Next.js"
+      ],
+      role: "Frontend Developer",
+      duration: "Company Project",
+      impact:
+        "Successfully deployed at app.equicare.com.au to streamline daily operations and feed monitoring across Australian stables."
+    },
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "REST APIs"
+    ],
+    live: "https://app.equicare.com.au",
+    status: "Production",
+    type: "production",
+    highlights: [
+      "Custom calendar-style scheduling",
+      "Granular feed tracking system",
+      "Horse identity & health profiles",
+      "Stable operations dashboard"
+    ],
+    previewTheme: {
+      badge: "Stable Operations",
+      accent: "#637545",
+      tagline: "Custom Calendar & Feed Tracking"
+    }
+  },
+  {
+    id: "project-liquid-of-life",
+    title: "Liquid of Life Shopify Store",
+    slug: "liquid-of-life",
+    category: "Shopify eCommerce Development",
+    description:
+      "A high-performance Shopify eCommerce store for eco-friendly water filtration systems serving residential and corporate clients across Dubai and Abu Dhabi, featuring custom Liquid sections and cart enhancements.",
+    detailedInfo: {
+      category: "Shopify eCommerce Development",
+      overview:
+        "Liquid of Life is an established UAE-based sustainable water filtration brand. I developed a complete Shopify eCommerce storefront utilizing custom Liquid templates, modular reusable sections, responsive product pages, and dynamic filter controls. The project entailed bespoke theme customization, cart drawer conversion enhancements, and comprehensive performance optimization to serve clients across Dubai and Abu Dhabi.",
+      features: [
+        "Complete bespoke Shopify store and theme architecture using Liquid",
+        "Modular, reusable Liquid sections and blocks customizable from Shopify Theme Editor",
+        "Dynamic product templates with specification sheets, filter replacement guides, and variant selectors",
+        "Custom cart drawer and checkout enhancements optimized for UAE customer preferences",
+        "Performance optimization including lazy loading, asset minification, and responsive image sizing"
+      ],
+      challenges: [
+        "Constructing highly flexible Liquid sections that non-technical store managers could configure effortlessly",
+        "Adhering to strict Shopify Liquid performance standards without bloat",
+        "Delivering a luxury, clean aesthetic that communicates eco-conscious water purity"
+      ],
+      learnings: [
+        "Advanced Shopify Liquid templating, schema definitions, and block architecture",
+        "Storefront performance optimization techniques for high Lighthouse scores",
+        "Conversion rate optimization (CRO) strategies tailored to Middle Eastern eCommerce"
+      ],
+      role: "Shopify & Frontend Developer",
+      duration: "Company Project",
+      impact:
+        "Live and operating at liquidoflife.net, driving online product sales and commercial water filtration inquiries."
+    },
+    tech: [
+      "Shopify",
+      "Liquid",
+      "Theme Customization",
+      "JavaScript",
+      "HTML5 / CSS3",
+      "Responsive UI"
+    ],
+    live: "https://liquidoflife.net",
+    status: "Production",
+    type: "production",
+    highlights: [
+      "Custom Liquid theme & sections",
+      "Dynamic product specification templates",
+      "Cart drawer & checkout enhancements",
+      "Serving Dubai & Abu Dhabi markets"
+    ],
+    previewTheme: {
+      badge: "Shopify Storefront",
+      accent: "#9BA685",
+      tagline: "Custom Liquid Architecture"
+    }
+  }
 ];
-

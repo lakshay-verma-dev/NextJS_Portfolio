@@ -37,8 +37,8 @@ export function ProjectCard({ project, idx, onViewDetails }: ProjectCardProps) {
     project.tag === "In Progress"
       ? "bg-amber-500/15 text-amber-200 border-amber-400/40"
       : project.tag === "Complete"
-        ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/40"
-        : "bg-cyan-500/15 text-cyan-200 border-cyan-400/40";
+        ? "bg-forest-subtle text-sage-primary border-forest-border"
+        : "bg-forest-subtle text-content-primary border-forest-border";
 
   return (
     <motion.div
@@ -46,10 +46,10 @@ export function ProjectCard({ project, idx, onViewDetails }: ProjectCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.4) }}
       viewport={{ once: true }}
-      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-[0_8px_32px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-300 hover:border-cyan-400/30 hover:bg-white/[0.07] sm:p-6"
+      className="forest-card group flex h-full flex-col rounded-2xl p-5 sm:p-6"
     >
       <div className="mb-3 flex items-start justify-between gap-3">
-        <h3 className="text-lg font-semibold leading-snug text-white sm:text-xl">
+        <h3 className="text-lg font-semibold leading-snug text-content-primary sm:text-xl">
           {project.title}
         </h3>
         {project.tag && (
@@ -61,7 +61,7 @@ export function ProjectCard({ project, idx, onViewDetails }: ProjectCardProps) {
         )}
       </div>
 
-      <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-slate-300">
+      <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-content-secondary">
         {project.description}
       </p>
 
@@ -69,13 +69,13 @@ export function ProjectCard({ project, idx, onViewDetails }: ProjectCardProps) {
         {project.tech.slice(0, 5).map((tech) => (
           <span
             key={tech}
-            className="rounded-full border border-purple-400/20 bg-purple-500/10 px-2.5 py-1 text-[11px] text-purple-200 sm:text-xs"
+            className="rounded-full border border-forest-border bg-forest-subtle px-2.5 py-1 text-[11px] text-content-secondary sm:text-xs"
           >
             {tech}
           </span>
         ))}
         {project.tech.length > 5 && (
-          <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-400">
+          <span className="rounded-full border border-forest-border/60 bg-forest-subtle/50 px-2.5 py-1 text-[11px] text-content-muted">
             +{project.tech.length - 5}
           </span>
         )}
@@ -87,12 +87,12 @@ export function ProjectCard({ project, idx, onViewDetails }: ProjectCardProps) {
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-cyan-300 transition-colors hover:text-cyan-200"
+            className="inline-flex items-center gap-1.5 text-sage-primary transition-colors hover:text-content-primary"
           >
             <ExternalLink className="h-4 w-4" /> Live
           </a>
         ) : isPersonal ? (
-          <span className="text-slate-500 italic">Live soon</span>
+          <span className="text-content-muted italic">Live soon</span>
         ) : null}
 
         {project.github ? (
@@ -100,18 +100,18 @@ export function ProjectCard({ project, idx, onViewDetails }: ProjectCardProps) {
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-slate-200 transition-colors hover:text-white"
+            className="inline-flex items-center gap-1.5 text-content-secondary transition-colors hover:text-content-primary"
           >
             <Github className="h-4 w-4" /> GitHub
           </a>
         ) : isPersonal ? (
-          <span className="text-slate-500 italic">GitHub soon</span>
+          <span className="text-content-muted italic">GitHub soon</span>
         ) : null}
       </div>
 
       <button
         onClick={onViewDetails}
-        className="mt-5 w-full rounded-xl border border-cyan-400/30 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:border-cyan-300/50 hover:from-cyan-500/30 hover:to-purple-500/30 hover:shadow-[0_0_24px_rgba(34,211,238,0.15)]"
+        className="mt-5 w-full rounded-xl border border-sage-primary/40 bg-[#637545] py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#F1F2EC] transition-all duration-300 hover:bg-[#728750] hover:shadow-[0_0_24px_rgba(99,117,69,0.35)]"
       >
         View Details
       </button>
