@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import {
   Mail,
   Linkedin,
+  Github,
   MapPin,
   Send,
   CheckCircle2,
@@ -180,11 +181,37 @@ export function Contact() {
                     <div className="font-mono text-[11px] uppercase tracking-wider text-content-muted">
                       LinkedIn Profile
                     </div>
-                    <div className="mt-1 text-sm font-semibold text-content-primary transition group-hover:text-sage-primary">
+                    <div className="mt-1 truncate text-sm font-semibold text-content-primary transition group-hover:text-sage-primary">
                       linkedin.com/in/lakshay-verma-dev
                     </div>
                     <div className="mt-1 text-xs text-content-secondary">
                       Professional network &amp; recommendations
+                    </div>
+                  </div>
+                </a>
+              </TiltCard>
+
+              {/* GitHub Card with 3D Tilt */}
+              <TiltCard maxTilt={5} enableSpotlight={true}>
+                <a
+                  href="https://github.com/lakshay-verma-dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-text="Code"
+                  className="forest-card group flex items-start gap-4 rounded-2xl p-5"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-forest-border bg-forest-subtle text-sage-primary transition group-hover:border-sage-primary/40 group-hover:bg-forest-elevated">
+                    <Github className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-content-muted">
+                      GitHub Profile
+                    </div>
+                    <div className="mt-1 truncate text-sm font-semibold text-content-primary transition group-hover:text-sage-primary">
+                      github.com/lakshay-verma-dev
+                    </div>
+                    <div className="mt-1 text-xs text-content-secondary">
+                      Open-source code &amp; engineering repositories
                     </div>
                   </div>
                 </a>

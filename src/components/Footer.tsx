@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUp, Mail, Linkedin, Phone } from "lucide-react";
+import { ArrowUp, Mail, Linkedin, Github, Phone } from "lucide-react";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 
 const footerLinks = [
@@ -90,8 +90,22 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-forest-border bg-forest-card text-content-secondary transition hover:border-sage-primary/40 hover:text-sage-primary"
                 title="LinkedIn Profile"
+                aria-label="LinkedIn Profile"
               >
                 <Linkedin className="h-4 w-4" />
+              </a>
+            </MagneticButton>
+
+            <MagneticButton strength={0.3} activeScale={1.1}>
+              <a
+                href="https://github.com/lakshay-verma-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-forest-border bg-forest-card text-content-secondary transition hover:border-sage-primary/40 hover:text-sage-primary"
+                title="GitHub Profile"
+                aria-label="GitHub Profile"
+              >
+                <Github className="h-4 w-4" />
               </a>
             </MagneticButton>
 

@@ -7,6 +7,7 @@ import {
   Download,
   Eye,
   Linkedin,
+  Github,
   Mail,
   MapPin,
   Clock,
@@ -131,8 +132,18 @@ export function Hero() {
             </div>
 
             {/* Quick social links */}
-            <div className="mt-10 flex items-center gap-5 border-t border-forest-border/50 pt-5 text-xs text-content-muted">
+            <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-forest-border/50 pt-5 text-xs text-content-muted">
               <span>Connect directly:</span>
+              <a
+                href="https://github.com/lakshay-verma-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 transition hover:text-sage-primary"
+              >
+                <Github className="h-3.5 w-3.5" />
+                <span>GitHub</span>
+              </a>
+              <span className="text-forest-border">•</span>
               <a
                 href="https://linkedin.com/in/lakshay-verma-dev"
                 target="_blank"
